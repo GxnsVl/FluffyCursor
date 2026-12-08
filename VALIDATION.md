@@ -70,3 +70,22 @@ Validated on Windows, 2026-10-03.
 - Firefox 155 (Playwright) passed Gecko renderer and popup integration checks: browser.* promise API contract, live white color updates, spring settlement, and native caret restoration on disable. Storage was simulated in this integration fixture; it is not a live Colab notebook test.
 - Edge unpacked-extension regression tests passed after the shared API adapter change.
 - Firefox manifest declares a stable add-on ID, desktop minimum 140, and no data collection. The XPI is unsigned and intended for temporary installation. Mozilla signing and store publication have not been performed.
+
+## Universal JetBrains edition — 1.3.0
+
+Validated on Windows, 2026-12-08. Latest stable releases were checked using the official JetBrains Products API. Version 1.3.0 extends the supported platform range to 2024.3–2026.3 (243–263) while retaining the 2024.3.6 compilation SDK and JVM 21 target.
+
+- All **28 unit tests passed**: animation, geometry/rendering, native caret visibility, and settings.
+- IntelliJ Plugin Verifier **1.411** reported **Compatible** for the exact release ZIP on all four targets:
+
+| IDE | Version | Verified build | Result |
+| --- | --- | --- | --- |
+| IntelliJ IDEA | 2026.3.1 | IU-263.8311.190 | Compatible |
+| PyCharm | 2026.3.1 | PY-263.8311.194 | Compatible |
+| CLion | 2026.3.1 | CL-263.8311.200 | Compatible |
+| Rider | 2026.3.1 | RD-263.8311.206 | Compatible |
+
+- The successful verification command was `gradlew test buildPlugin verifyPlugin --offline --no-daemon`, after SDKs and dependencies were downloaded. The earlier online pass was interrupted while waiting on Marketplace dependencies. Offline verification completed all four checks without unresolved compatibility problems.
+- Rider uses the supported multi-OS SDK archive (`useInstaller = false`). The downloaded archive identifies itself as build 263.8311.206; the Products API lists the installer as 263.8311.205 for the same 2026.3.1 release.
+- ZIP contents were checked: version 1.3.0, upper bound 263.*, only com.intellij.modules.platform required, and no native binaries. The same 82,241-byte ZIP is used across products and operating systems.
+- This is binary API verification, not a manual visual test. WebStorm, PhpStorm, GoLand, RubyMine, DataGrip, and RustRover share the declared platform dependency but were not individually verified. Linux/macOS visual behavior remains untested. Future platform branches after 263 are not declared compatible.

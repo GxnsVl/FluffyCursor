@@ -44,14 +44,14 @@ To remove it, run **Fluffy Cursor: Remove Full Effect**, reload, then uninstall 
 
 **One version, one ZIP for all supported IntelliJ Platform IDEs:** IntelliJ IDEA, CLion, PyCharm, Rider, WebStorm, PhpStorm, GoLand, RubyMine, DataGrip, and RustRover. There are no separate product editions. Install the same archive in each IDE where you want the effect.
 
-1. Download **[fluffy-cursor-1.2.0.zip](https://github.com/GxnsVl/FluffyCursor/releases/download/v1.2.0/fluffy-cursor-1.2.0.zip)** from the [Releases](https://github.com/GxnsVl/FluffyCursor/releases) page. Choose the plugin ZIP, not the Source code archive.
+1. Download **[fluffy-cursor-1.3.0.zip](https://github.com/GxnsVl/FluffyCursor/releases/download/v1.3.0/fluffy-cursor-1.3.0.zip)** from the [Releases](https://github.com/GxnsVl/FluffyCursor/releases) page. Choose the plugin ZIP, not the Source code archive.
 2. In your JetBrains IDE, open **Settings → Plugins → ⚙ → Install Plugin from Disk…**.
 3. Select the ZIP **without extracting it**, then restart your IDE.
 4. Open **Settings → Tools → Fluffy Cursor**, choose **Neon**, and click **Apply** for a brighter glow and more pronounced movement.
 
-The same ZIP works as an installation package for **Windows, Linux (including CachyOS), and macOS**. No separate system package is needed. Supported platform versions: **2024.3–2026.2**, builds **243–262**. The plugin contains JVM code and no bundled native libraries. Linux/macOS runtime behavior has not yet been manually tested.
+The same ZIP works as an installation package for **Windows, Linux (including CachyOS), and macOS**. No separate system package is needed. Supported platform versions: **2024.3–2026.3**, builds **243–263**. The plugin contains JVM code and no bundled native libraries. Linux/macOS runtime behavior has not yet been manually tested.
 
-The descriptor depends only on `com.intellij.modules.platform`; no Java, Python, C++, or Rider-specific plugin is required. The caret uses the shared editor UI, including Rider's IntelliJ frontend, without a ReSharper backend component. This follows [JetBrains' cross-product compatibility model](https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html). API verification has covered IDEA, PyCharm, and Rider; the other listed products use the same platform dependency but have not been individually verified. Product coverage does not extend the build range: 2026.3 and later are not declared compatible in version 1.2.0. Fleet is a different platform and cannot load this ZIP.
+The descriptor depends only on `com.intellij.modules.platform`; no Java, Python, C++, or Rider-specific plugin is required. The caret uses the shared editor UI, including Rider's IntelliJ frontend, without a ReSharper backend component. This follows [JetBrains' cross-product compatibility model](https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html). Plugin Verifier 1.411 reported Compatible for IDEA, CLion, PyCharm, and Rider 2026.3.1; the other listed products use the same platform dependency but have not been individually verified. Future platform branches after 263 are not declared compatible. Fleet is a different platform and cannot load this ZIP.
 
 [Official JetBrains instructions for installing a plugin ZIP](https://www.jetbrains.com/help/idea/managing-plugins.html#install_plugin_from_disk).
 
@@ -99,7 +99,7 @@ Windows PowerShell:
 .\gradlew.bat test buildPlugin
 ```
 
-Output: `build/distributions/fluffy-cursor-1.2.0.zip`.
+Output: `build/distributions/fluffy-cursor-1.3.0.zip`.
 The Gradle wrapper and the official IntelliJ Platform Gradle plugin are included/configured. Compilation targets JVM 21 and IntelliJ IDEA 2024.3.6.
 
 ## Validation and architecture
@@ -112,4 +112,4 @@ See [VALIDATION.md](VALIDATION.md) for build/test results and their limits, and 
 
 ## Compatibility verification
 
-Run `bash ./gradlew verifyPlugin` (or `.\gradlew.bat verifyPlugin` on Windows) to verify the plugin against IntelliJ IDEA and PyCharm 2026.2.3, and Rider 2026.2.3.1. Gradle downloads the verification IDEs on the first run. The plugin still targets JVM 21 and builds against the 2024.3.6 SDK to retain older supported IDE versions.
+Run `bash ./gradlew verifyPlugin` (or `.\gradlew.bat verifyPlugin` on Windows) to verify the plugin against IntelliJ IDEA, CLion, PyCharm, and Rider 2026.3.1. Gradle downloads the verification IDEs on the first run. The plugin still targets JVM 21 and builds against the 2024.3.6 SDK to retain older supported IDE versions.

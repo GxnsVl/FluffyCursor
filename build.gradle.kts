@@ -3,7 +3,7 @@ plugins {
     id("org.jetbrains.intellij.platform") version "2.19.0"
 }
 group = "com.example.smoothcaret"
-version = "1.2.0"
+version = "1.3.0"
 repositories {
     mavenCentral()
     intellijPlatform { defaultRepositories() }
@@ -21,15 +21,18 @@ kotlin { compilerOptions { jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarg
 java { sourceCompatibility = JavaVersion.VERSION_21; targetCompatibility = JavaVersion.VERSION_21 }
 intellijPlatform {
     pluginConfiguration {
-        ideaVersion { sinceBuild = "243"; untilBuild = "262.*" }
+        ideaVersion { sinceBuild = "243"; untilBuild = "263.*" }
     }
     pluginVerification {
         ides {
             val verifyIde = providers.gradleProperty("verifierIdePath").orNull
             if (verifyIde == null) {
-                create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaUltimate, "2026.2.3")
-                create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.PyCharmProfessional, "2026.2.3")
-                create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.Rider, "2026.2.3.1")
+                create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.IntellijIdeaUltimate, "2026.3.1")
+                create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.PyCharm, "2026.3.1")
+                create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.CLion, "2026.3.1")
+                create(org.jetbrains.intellij.platform.gradle.IntelliJPlatformType.Rider, "2026.3.1") {
+                    useInstaller = false
+                }
             } else local(verifyIde)
             providers.gradleProperty("verifierPyCharmPath").orNull?.let { local(it) }
             providers.gradleProperty("verifierBaselinePath").orNull?.let { local(it) }
