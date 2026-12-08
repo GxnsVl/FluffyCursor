@@ -40,14 +40,18 @@ Full stretching and inertia use a reversible modification of the desktop VS Code
 
 To remove it, run **Fluffy Cursor: Remove Full Effect**, reload, then uninstall the extension. See the [complete VS Code guide](vscode/README.md) for permissions, recovery, and settings.
 
-## Install in IntelliJ IDEA, PyCharm, or Rider
+## Install in JetBrains IDEs — one universal plugin
+
+**One version, one ZIP for all supported IntelliJ Platform IDEs:** IntelliJ IDEA, CLion, PyCharm, Rider, WebStorm, PhpStorm, GoLand, RubyMine, DataGrip, and RustRover. There are no separate product editions. Install the same archive in each IDE where you want the effect.
 
 1. Download **[fluffy-cursor-1.2.0.zip](https://github.com/GxnsVl/FluffyCursor/releases/download/v1.2.0/fluffy-cursor-1.2.0.zip)** from the [Releases](https://github.com/GxnsVl/FluffyCursor/releases) page. Choose the plugin ZIP, not the Source code archive.
-2. In IntelliJ IDEA, PyCharm, or Rider, open **Settings → Plugins → ⚙ → Install Plugin from Disk…**.
+2. In your JetBrains IDE, open **Settings → Plugins → ⚙ → Install Plugin from Disk…**.
 3. Select the ZIP **without extracting it**, then restart your IDE.
 4. Open **Settings → Tools → Fluffy Cursor**, choose **Neon**, and click **Apply** for a brighter glow and more pronounced movement.
 
 The same ZIP works as an installation package for **Windows, Linux (including CachyOS), and macOS**. No separate system package is needed. Supported platform versions: **2024.3–2026.2**, builds **243–262**. The plugin contains JVM code and no bundled native libraries. Linux/macOS runtime behavior has not yet been manually tested.
+
+The descriptor depends only on `com.intellij.modules.platform`; no Java, Python, C++, or Rider-specific plugin is required. The caret uses the shared editor UI, including Rider's IntelliJ frontend, without a ReSharper backend component. This follows [JetBrains' cross-product compatibility model](https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html). API verification has covered IDEA, PyCharm, and Rider; the other listed products use the same platform dependency but have not been individually verified. Product coverage does not extend the build range: 2026.3 and later are not declared compatible in version 1.2.0. Fleet is a different platform and cannot load this ZIP.
 
 [Official JetBrains instructions for installing a plugin ZIP](https://www.jetbrains.com/help/idea/managing-plugins.html#install_plugin_from_disk).
 
